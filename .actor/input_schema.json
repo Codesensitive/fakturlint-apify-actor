@@ -1,0 +1,43 @@
+{
+  "title": "FakturLint E-Invoice Validator Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "invoices": {
+      "title": "Invoices",
+      "type": "array",
+      "description": "Array of invoice payloads (raw UTF-8 XML strings or Base64-encoded PDF/XML objects).",
+      "editor": "json",
+      "default": [],
+      "prefill": [
+        {
+          "id": "sample-xrechnung-2027",
+          "content": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\"\n  xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\"\n  xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\">\n  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID>\n  <cbc:ID>RE-2027-0042</cbc:ID>\n  <cbc:IssueDate>2027-01-15</cbc:IssueDate>\n  <cbc:DueDate>2027-02-14</cbc:DueDate>\n  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>\n  <cbc:Note>Leistungszeitraum: 01.01.2027 - 31.01.2027</cbc:Note>\n  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>\n  <cbc:BuyerReference>04011000-12345-67</cbc:BuyerReference>\n  <cac:OrderReference>\n    <cbc:ID>PO-2027-881</cbc:ID>\n  </cac:OrderReference>\n  <cac:AccountingSupplierParty>\n    <cac:Party>\n      <cbc:EndpointID schemeID=\"EM\">billing@mustertechnik.example</cbc:EndpointID>\n      <cac:PostalAddress>\n        <cbc:StreetName>Friedrichstraße 114a</cbc:StreetName>\n        <cbc:CityName>Berlin</cbc:CityName>\n        <cbc:PostalZone>10117</cbc:PostalZone>\n        <cac:Country>\n          <cbc:IdentificationCode>DE</cbc:IdentificationCode>\n        </cac:Country>\n      </cac:PostalAddress>\n      <cac:PartyTaxScheme>\n        <cbc:CompanyID>DE123456789</cbc:CompanyID>\n        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>\n      </cac:PartyTaxScheme>\n      <cac:PartyLegalEntity>\n        <cbc:RegistrationName>Mustertechnik GmbH</cbc:RegistrationName>\n        <cbc:CompanyID>HRB 123456</cbc:CompanyID>\n      </cac:PartyLegalEntity>\n      <cac:Contact>\n        <cbc:Name>Debitorenbuchhaltung</cbc:Name>\n        <cbc:Telephone>+49 30 5550199</cbc:Telephone>\n        <cbc:ElectronicMail>billing@mustertechnik.example</cbc:ElectronicMail>\n      </cac:Contact>\n    </cac:Party>\n  </cac:AccountingSupplierParty>\n  <cac:AccountingCustomerParty>\n    <cac:Party>\n      <cbc:EndpointID schemeID=\"0204\">04011000-12345-67</cbc:EndpointID>\n      <cac:PostalAddress>\n        <cbc:StreetName>Leopoldstraße 42</cbc:StreetName>\n        <cbc:CityName>München</cbc:CityName>\n        <cbc:PostalZone>80802</cbc:PostalZone>\n        <cac:Country>\n          <cbc:IdentificationCode>DE</cbc:IdentificationCode>\n        </cac:Country>\n      </cac:PostalAddress>\n      <cac:PartyTaxScheme>\n        <cbc:CompanyID>DE987654321</cbc:CompanyID>\n        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>\n      </cac:PartyTaxScheme>\n      <cac:PartyLegalEntity>\n        <cbc:RegistrationName>Alpenland Industrie AG</cbc:RegistrationName>\n      </cac:PartyLegalEntity>\n    </cac:Party>\n  </cac:AccountingCustomerParty>\n  <cac:PaymentMeans>\n    <cbc:PaymentMeansCode name=\"SEPA Credit Transfer\">58</cbc:PaymentMeansCode>\n    <cbc:PaymentID>RE-2027-0042</cbc:PaymentID>\n    <cac:PayeeFinancialAccount>\n      <cbc:ID>DE89370400440532013000</cbc:ID>\n      <cbc:Name>Mustertechnik GmbH</cbc:Name>\n      <cac:FinancialInstitutionBranch><cbc:ID>COBADEFFXXX</cbc:ID></cac:FinancialInstitutionBranch>\n    </cac:PayeeFinancialAccount>\n  </cac:PaymentMeans>\n  <cac:PaymentTerms>\n    <cbc:Note>Zahlbar innerhalb von 30 Tagen ohne Abzug.\n#SKONTO#TAGE=10#PROZENT=2.00#</cbc:Note>\n  </cac:PaymentTerms>\n  <cac:TaxTotal>\n    <cbc:TaxAmount currencyID=\"EUR\">475.00</cbc:TaxAmount>\n    <cac:TaxSubtotal>\n      <cbc:TaxableAmount currencyID=\"EUR\">2500.00</cbc:TaxableAmount>\n      <cbc:TaxAmount currencyID=\"EUR\">475.00</cbc:TaxAmount>\n      <cac:TaxCategory>\n        <cbc:ID>S</cbc:ID>\n        <cbc:Percent>19</cbc:Percent>\n        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>\n      </cac:TaxCategory>\n    </cac:TaxSubtotal>\n  </cac:TaxTotal>\n  <cac:LegalMonetaryTotal>\n    <cbc:LineExtensionAmount currencyID=\"EUR\">2500.00</cbc:LineExtensionAmount>\n    <cbc:TaxExclusiveAmount currencyID=\"EUR\">2500.00</cbc:TaxExclusiveAmount>\n    <cbc:TaxInclusiveAmount currencyID=\"EUR\">2975.00</cbc:TaxInclusiveAmount>\n    <cbc:PayableAmount currencyID=\"EUR\">2975.00</cbc:PayableAmount>\n  </cac:LegalMonetaryTotal>\n  <cac:InvoiceLine>\n    <cbc:ID>1</cbc:ID>\n    <cbc:InvoicedQuantity unitCode=\"HUR\">10</cbc:InvoicedQuantity>\n    <cbc:LineExtensionAmount currencyID=\"EUR\">1500.00</cbc:LineExtensionAmount>\n    <cac:Item>\n      <cbc:Description>EN 16931 ERP integration &amp; schema mapping</cbc:Description>\n      <cbc:Name>Cloud Architecture Consulting</cbc:Name>\n      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>19</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>\n    </cac:Item>\n    <cac:Price>\n      <cbc:PriceAmount currencyID=\"EUR\">150.00</cbc:PriceAmount>\n    </cac:Price>\n  </cac:InvoiceLine>\n  <cac:InvoiceLine>\n    <cbc:ID>2</cbc:ID>\n    <cbc:InvoicedQuantity unitCode=\"C62\">1</cbc:InvoicedQuantity>\n    <cbc:LineExtensionAmount currencyID=\"EUR\">1000.00</cbc:LineExtensionAmount>\n    <cac:Item>\n      <cbc:Name>Compliance Monitoring Setup</cbc:Name>\n      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>19</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>\n    </cac:Item>\n    <cac:Price>\n      <cbc:PriceAmount currencyID=\"EUR\">1000.00</cbc:PriceAmount>\n    </cac:Price>\n  </cac:InvoiceLine>\n</Invoice>",
+          "encoding": "utf8"
+        }
+      ]
+    },
+    "profile": {
+      "title": "Compliance Profile",
+      "type": "string",
+      "description": "Target standard profile.",
+      "enum": [
+        "en16931",
+        "xrechnung-3.0",
+        "zugferd-en16931",
+        "zugferd-xrechnung",
+        "peppol-bis-3.0"
+      ],
+      "default": "xrechnung-3.0"
+    },
+    "includeRepairSuggestions": {
+      "title": "Include Auto-Repair Suggestions",
+      "type": "boolean",
+      "description": "Recalculate broken monetary totals and return exact before/after change diffs.",
+      "default": true
+    }
+  },
+  "required": [
+    "invoices"
+  ]
+}
