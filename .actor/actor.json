@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "fakturlint-einvoice-validator",
+  "title": "EN 16931 / XRechnung 3.0 / ZUGFeRD 2.3 Validator",
+  "description": "Zero-storage batch validator for German XRechnung 3.0.2 (BR-DE-*), ZUGFeRD 2.3 / Factur-X PDF/A-3, EN 16931, and Peppol BIS 3.0 invoices with ALLOW/BLOCK verdicts and deterministic math auto-repair.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json"
+}

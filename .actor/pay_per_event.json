@@ -1,0 +1,9 @@
+{
+  "pricingEvents": {
+    "invoice-validated": {
+      "eventTitle": "Invoice Validated",
+      "eventDescription": "Charged once per validated XML or ZUGFeRD PDF/A-3 invoice ($3.00 per 1,000 invoices).",
+      "eventPriceUsd": 0.003
+    }
+  }
+}

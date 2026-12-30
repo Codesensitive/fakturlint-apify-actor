@@ -1,0 +1,13 @@
+{
+  "name": "fakturlint-einvoice-validator",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Apify Store Pay-Per-Event Actor for EN 16931 / XRechnung 3.0.2 / ZUGFeRD 2.3 / Peppol BIS 3.0 e-invoice validation.",
+  "main": "./dist/actor-bundle.mjs",
+  "scripts": {
+    "start": "node dist/actor-bundle.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.8.0"
+  }
+}
